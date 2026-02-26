@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: staff-engineer-config
+  namespace: staff-engineer
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ConnectionStrings__Redis: "redis-service:6379"
+  AzureOpenAI__DeploymentName: "gpt-4"
