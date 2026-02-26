@@ -1,6 +1,58 @@
-@StaffEngineer.Api_HostAddress = http://localhost:5165
+@StaffEngineer.Api_HostAddress = http://localhost:5001
 
-GET {{StaffEngineer.Api_HostAddress}}/weatherforecast/
+### Get all interview questions
+GET {{StaffEngineer.Api_HostAddress}}/api/interview
 Accept: application/json
 
 ###
+
+### Get questions filtered by category
+GET {{StaffEngineer.Api_HostAddress}}/api/interview?category=System+Design
+Accept: application/json
+
+###
+
+### Get questions filtered by difficulty
+GET {{StaffEngineer.Api_HostAddress}}/api/interview?difficulty=Staff
+Accept: application/json
+
+###
+
+### Get question by ID
+GET {{StaffEngineer.Api_HostAddress}}/api/interview/1
+Accept: application/json
+
+###
+
+### Get all categories
+GET {{StaffEngineer.Api_HostAddress}}/api/interview/categories
+Accept: application/json
+
+###
+
+### Check AI service status
+GET {{StaffEngineer.Api_HostAddress}}/api/ai/status
+Accept: application/json
+
+###
+
+### Get hint for question 1
+GET {{StaffEngineer.Api_HostAddress}}/api/ai/hint/1
+Accept: application/json
+
+###
+
+### Evaluate a candidate answer
+POST {{StaffEngineer.Api_HostAddress}}/api/ai/evaluate
+Content-Type: application/json
+
+{
+  "questionId": 1,
+  "candidateAnswer": "I would use Redis with a sliding window algorithm using a sorted set. For each request, I'd add the current timestamp to a sorted set keyed by user ID, remove entries older than the window, and count remaining entries to enforce the limit. To handle distributed state atomically, I'd use a Lua script in Redis."
+}
+
+###
+
+### Health check
+GET {{StaffEngineer.Api_HostAddress}}/health
+Accept: application/json

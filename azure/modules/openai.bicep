@@ -31,7 +31,7 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
     model: {
       format: 'OpenAI'
       name: 'gpt-4'
-      version: '0613'
+      version: '0125'
     }
   }
 }
