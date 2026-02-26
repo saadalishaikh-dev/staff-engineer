@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: staff-engineer-ingress
+  namespace: staff-engineer
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: staff-engineer.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: staff-engineer-api-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - staff-engineer.example.com
+      secretName: staff-engineer-tls
